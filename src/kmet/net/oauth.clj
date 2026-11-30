@@ -1,4 +1,4 @@
-(ns kmet.libs.oauth
+(ns kmet.net.oauth
   "Generic OAuth machinery for Babashka, extracted from kmet.ai.oauth so the
    mcp-adapter extension (which cannot require kmet.ai.*) shares one
    implementation with the provider subscription flows.
@@ -14,18 +14,18 @@
    - RFC 7591 dynamic client registration,
    - token endpoint exchange/refresh + RFC 8628 device-authorization start,
    - machine grants: RFC 6749 §4.4 client-credentials and RFC 7523
-     JWT-bearer (JWT signing lives in kmet.libs.jwt — PEM/JWK key
+     JWT-bearer (JWT signing lives in kmet.net.jwt — PEM/JWK key
      parsing + RS256/ES256).
 
-   HTTP goes through kmet.libs.http (the single outbound-HTTP boundary) —
+   HTTP goes through kmet.net.http (the single outbound-HTTP boundary) —
    proxy selection (:env by default) applies automatically. The caller
    supplies token storage, browser opening and interaction fns; this
    namespace never touches the TUI or credential stores."
-  (:require [kmet.libs.json :as json]
+  (:require [kmet.net.json :as json]
             [clojure.string :as str]
-            [kmet.libs.concurrent :as concurrent]
-            [kmet.libs.jwt :as jwt]
-            [kmet.libs.http :as http]))
+            [kmet.host.concurrent :as concurrent]
+            [kmet.net.jwt :as jwt]
+            [kmet.net.http :as http]))
 
 ;; ─── Device-code polling (pi: auth/oauth/device-code.ts) ──────────────────
 
@@ -65,7 +65,7 @@
      :signal                — cancel atom (truthy aborts with
                                \"Login cancelled\")
      :now                   — (fn [] → ms) clock for the deadline; defaults
-                               to kmet.libs.concurrent/monotonic-ms, because
+                               to kmet.host.concurrent/monotonic-ms, because
                                `expires_in` is a duration. Callers that
                                inject a clock keep full control.
      :sleep                 — (fn [ms signal]) sleep implementation;
@@ -135,7 +135,7 @@
 
 (def base64url
   "Base64url without padding (pi: base64urlEncode) — re-exported from
-   kmet.libs.jwt."
+   kmet.net.jwt."
   jwt/base64url)
 
 (defn generate-pkce
@@ -358,12 +358,12 @@
         (future-cancel callback-future)))))
 
 ;; ─── HTTP (RFC 8414 discovery / RFC 7591 DCR / token endpoints) ───────────
-;; Transport via kmet.libs.http (proxy-aware; :env selection by default).
+;; Transport via kmet.net.http (proxy-aware; :env selection by default).
 ;; fetch-json keeps OAuth-specific parsing/error mapping — the transport is
 ;; delegated.
 
 (defn fetch-json
-  "HTTP request expecting JSON via kmet.libs.http. OPTS:
+  "HTTP request expecting JSON via kmet.net.http. OPTS:
    :method (default :post), :headers, :body — a string, or a map that is
    JSON-encoded; :timeout ms. Returns {:status n :body parsed-map-or-nil}:
    non-2xx responses throw ex-info '<status>: <body>' with the raw response
@@ -663,7 +663,7 @@
    with a signed JWT assertion (grant_type
    urn:ietf:params:oauth:grant-type:jwt-bearer). OPTS:
      :private-key — PEM string or JWK map (required; see
-       kmet.libs.jwt/parse-private-key)
+       kmet.net.jwt/parse-private-key)
      :algorithm   — :RS256 (default) | :ES256
      :issuer      — iss claim (required)
      :subject     — sub claim (defaults to :issuer)

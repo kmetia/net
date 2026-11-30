@@ -1,4 +1,4 @@
-(ns kmet.libs.jsonrpc
+(ns kmet.net.jsonrpc
   "JSON-RPC 2.0 plumbing for stdio-speaking protocols (LSP, MCP), shared by
    extension adapters via the libs layer.
 
@@ -26,11 +26,11 @@
    input pipe stalls writers indefinitely; bounded by close! closing the
    streams underneath.
 
-   Self-contained: no requires outside kmet.libs.* — JSON via kmet.libs.json,
-   the monotonic duration clock via kmet.libs.concurrent
-   (kmet.libs.test-self-contained)."
-  (:require [kmet.libs.json :as json]
-            [kmet.libs.concurrent :as concurrent]
+   Self-contained: no requires outside kmet.host.* and kmet.net.* — JSON via kmet.net.json,
+   the monotonic duration clock via kmet.host.concurrent
+   (kmet.test-self-contained)."
+  (:require [kmet.net.json :as json]
+            [kmet.host.concurrent :as concurrent]
             [clojure.java.io :as io]
             [clojure.string :as str]
             [babashka.process :as proc]))

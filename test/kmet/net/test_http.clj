@@ -1,5 +1,5 @@
-(ns kmet.libs.test-http
-  "Unit + integration tests for kmet.libs.http — the single outbound HTTP
+(ns kmet.net.test-http
+  "Unit + integration tests for kmet.net.http — the single outbound HTTP
    boundary (proxy parsing, transport selection, structured errors,
    cancellation). Every request contract runs under BOTH transport modes
    (see the transport-mode coverage section): :platform —
@@ -7,8 +7,8 @@
    request through curl."
   (:require [clojure.string :as str]
             [clojure.test :as t]
-            [kmet.libs.concurrent :as concurrent]
-            [kmet.libs.http :as http]
+            [kmet.host.concurrent :as concurrent]
+            [kmet.net.http :as http]
             [kmet.test-http-server :refer [respond start-server]]))
 
 ;; ─── Local test server (kmet.test-http-server) ────────────────────────────
@@ -62,7 +62,7 @@
 
 ;; ─── Transport-mode coverage (both transports for every use case) ────────
 ;; The :http-transport user setting picks the transport (see
-;; kmet.libs.http/set-transport!): :platform (default) uses
+;; kmet.net.http/set-transport!): :platform (default) uses
 ;; babashka.http-client wherever it can serve — curl only for the
 ;; fallback cases: SOCKS/https-scheme proxies — while :curl routes
 ;; every request through curl.

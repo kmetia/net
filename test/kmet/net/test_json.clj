@@ -1,11 +1,11 @@
-(ns kmet.libs.test-json
-  "kmet.libs.json — the single JSON seam. The vars alias clojure.data.json's
+(ns kmet.net.test-json
+  "kmet.net.json — the single JSON seam. The vars alias clojure.data.json's
    fns exactly (identical value, so behavior can never drift); these tests
    pin the surface the app relies on (parse arities/keywordization, encode
    arities/opts) so an engine swap behind the seam cannot silently change
    them."
   (:require [clojure.test :refer [deftest is testing]]
-            [kmet.libs.json :as json]))
+            [kmet.net.json :as json]))
 
 (deftest aliases-data-json
   (testing "the seam exposes clojure.data.json's own fns (no wrapper layer)"

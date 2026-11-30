@@ -1,4 +1,4 @@
-(ns kmet.libs.sse
+(ns kmet.net.sse
   "Generic Server-Sent Events framing and stream-reading primitives. In the JS
    world this is the eventsource-parser npm package; kept in-house because no
    Babashka-compatible Clojure equivalent exists.
@@ -8,7 +8,7 @@
    public wire-level helper extensions (e.g. the mcp-adapter) use."
   (:require [clojure.string :as str]
             [clojure.java.io :as io]
-            [kmet.libs.concurrent :as concurrent]))
+            [kmet.host.concurrent :as concurrent]))
 
 (defn parse-sse-line
   "Parse one SSE line. Returns [event-name data] — exactly one is non-nil

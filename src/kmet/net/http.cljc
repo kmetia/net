@@ -1,4 +1,4 @@
-(ns kmet.libs.http
+(ns kmet.net.http
   "The single outbound HTTP boundary for kmet and its shipped extensions
    (pi fetch with proxy support). All internal HTTP must go through this
    namespace — `babashka.http-client` requires and raw `curl` invocations
@@ -35,7 +35,7 @@
    classifier's stable \"network error\" token), so callers never depend on
    transport-specific exception types.
 
-   Proxy handling (curl semantics, ported from the retired kmet.libs.proxy):
+   Proxy handling (curl semantics, ported from the retired proxy namespace):
    HTTPS_PROXY / HTTP_PROXY / ALL_PROXY / SOCKS_PROXY with upper- and
    lowercase env vars and NO_PROXY host/subdomain/port/CIDR/IPv4/IPv6
    matching. Plain http-scheme proxies route through java.net.http (the
@@ -47,12 +47,12 @@
   (:require [babashka.fs :as fs]
             [babashka.http-client :as http]
             [babashka.process :as proc]
-            [kmet.libs.concurrent :as concurrent]
-            [kmet.libs.json :as json]
+            [kmet.host.concurrent :as concurrent]
+            [kmet.net.json :as json]
             [clojure.string :as str]
-            [kmet.libs.process :as process]))
+            [kmet.host.process :as process]))
 
-;; ─── Proxy parsing (ported from kmet.libs.proxy) ──────────────────────────
+;; ─── Proxy parsing (ported from the retired proxy namespace) ──────────────
 
 (defn- parse-proxy-url
   "Parse a proxy URL string into {:scheme :host :port :url :user :pass} or

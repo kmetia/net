@@ -1,15 +1,15 @@
-(ns kmet.libs.test-oauth
-  "kmet.libs.oauth — the generic OAuth machinery shared with the mcp-adapter
+(ns kmet.net.test-oauth
+  "kmet.net.oauth — the generic OAuth machinery shared with the mcp-adapter
    extension: device-code poll state machine (the kmet.ai.test-oauth suite
    covers the same flow through the kmet.ai.oauth wrapper), PKCE, the
    loopback callback server, and the RFC 8414 discovery / RFC 7591 DCR /
    token exchange / refresh / RFC 8628 device-start helpers (HTTP mocked
    via with-redefs on fetch-json — no real network)."
-  (:require [kmet.libs.json :as json]
+  (:require [kmet.net.json :as json]
             [clojure.string :as str]
             [clojure.test :as t :refer [deftest is]]
-            [kmet.libs.jwt :as jwtlib]
-            [kmet.libs.oauth :as oauth]
+            [kmet.net.jwt :as jwtlib]
+            [kmet.net.oauth :as oauth]
             [kmet.test-utils :as tu]))
 
 ;; ─── Poll state machine (directly on the lib) ─────────────────────────────
@@ -313,7 +313,7 @@
   (is (thrown-with-msg? Exception #"client id"
                         (oauth/client-credentials-token "https://as.example/token" {}))))
 
-;; ─── JWT-bearer grant (RFC 7523; signing lives in kmet.libs.jwt) ────────
+;; ─── JWT-bearer grant (RFC 7523; signing lives in kmet.net.jwt) ────────
 
 (defn- jwt-parts
   [jwt]
@@ -324,7 +324,7 @@
 
 (deftest test-jwt-bearer-token
   ;; An embedded throwaway key: this test only needs a valid RSA PEM —
-  ;; signature verification is kmet.libs.test-jwt's job, so a runtime
+  ;; signature verification is kmet.net.test-jwt's job, so a runtime
   ;; keygen would only add RSA key generation here.
   (let [pem tu/throwaway-rsa-pkcs8-pem
         captured (atom nil)]

@@ -1,15 +1,15 @@
-(ns kmet.libs.test-jsonrpc
-  "Tests for kmet.libs.jsonrpc: framing edge cases (byte counts, split
+(ns kmet.net.test-jsonrpc
+  "Tests for kmet.net.jsonrpc: framing edge cases (byte counts, split
    reads, header tolerance) and connection semantics (correlation,
    server-request auto-replies, EOF vs timeout, graceful close) exercised
    over in-process piped streams. One ^:slow case spawns a subprocess to
    pin the default kill path of close!."
   (:require [babashka.process :as proc]
             [clojure.test :refer [deftest is testing]]
-            [kmet.libs.concurrent :as concurrent]
-            [kmet.libs.json :as json]
-            [kmet.libs.jsonrpc :as jsonrpc]
-            [kmet.libs.process :as process]))
+            [kmet.host.concurrent :as concurrent]
+            [kmet.net.json :as json]
+            [kmet.net.jsonrpc :as jsonrpc]
+            [kmet.host.process :as process]))
 
 ;; ─── Helpers ──────────────────────────────────────────────────────────────
 
@@ -149,7 +149,7 @@
                     (catch Exception e e))
              data (ex-data e)]
          (is (some? e) "json-rpc error surfaces as exception")
-         (is (= :kmet.libs.jsonrpc/request-error (:type data)))
+         (is (= :kmet.net.jsonrpc/request-error (:type data)))
          (is (= (get @seen "boom") (:id data)) "ex-data carries the request id")
          (is (= "boom" (:method data)))
          (is (re-find #"-32000" (ex-message e))))))))
@@ -269,7 +269,7 @@
                     nil (catch Exception e e))
              data (ex-data e)]
          (is (some? e))
-         (is (= :kmet.libs.jsonrpc/timeout (:type data)))
+         (is (= :kmet.net.jsonrpc/timeout (:type data)))
          (is (= @seen (:id data)) "the id identifies the abandoned request")
          (is (= "never" (:method data))))))))
 
@@ -287,7 +287,7 @@
         (let [res (deref f 4000 ::still-blocked)
               elapsed (- (concurrent/monotonic-ms) t0)]
           (is (instance? Exception res))
-          (is (= :kmet.libs.jsonrpc/transport-dead (:type (ex-data res))))
+          (is (= :kmet.net.jsonrpc/transport-dead (:type (ex-data res))))
           (is (= "slow" (:method (ex-data res))))
           (is (integer? (:id (ex-data res))))
           (is (< elapsed 3500) "fails promptly, not at the 8s timeout")))
@@ -301,7 +301,7 @@
     (let [e (try (jsonrpc/request! conn "x" {} {:timeout-ms 500})
                  nil (catch Exception e e))]
       (is (some? e))
-      (is (= :kmet.libs.jsonrpc/transport-dead (:type (ex-data e)))))))
+      (is (= :kmet.net.jsonrpc/transport-dead (:type (ex-data e)))))))
 
 (deftest ^:slow last-used-bumps-on-traffic
   (run-with-conn
@@ -451,7 +451,7 @@
                     nil
                     (catch Exception e e))]
          (is (some? e))
-         (is (= :kmet.libs.jsonrpc/cancelled (:type (ex-data e))))
+         (is (= :kmet.net.jsonrpc/cancelled (:type (ex-data e))))
          (is (= "hang" (:method (ex-data e))))
          (is (empty? @(:pending conn))
              "the abandoned request is removed from the pending map"))))))
@@ -465,4 +465,4 @@
                                     {:timeout-ms 5000 :signal (atom true)})
                   nil
                   (catch Exception e e))]
-       (is (= :kmet.libs.jsonrpc/cancelled (:type (ex-data e))))))))
+       (is (= :kmet.net.jsonrpc/cancelled (:type (ex-data e))))))))

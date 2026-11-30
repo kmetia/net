@@ -1,14 +1,14 @@
-(ns kmet.libs.test-jwt
-  "kmet.libs.jwt — base64url, DER-encoded private-key parsing (PEM
+(ns kmet.net.test-jwt
+  "kmet.net.jwt — base64url, DER-encoded private-key parsing (PEM
    PKCS#8/PKCS#1, JWK RSA/EC) and JWT signing (RS256/ES256). The PKCS#8
    path is exercised with runtime-generated keys; the PKCS#1/JWK paths
    use embedded throwaway key material (babashka's class registry cannot
    extract key components at runtime — no RSAPrivateCrtKeySpec /
    .getModulus interop)."
-  (:require [kmet.libs.json :as json]
+  (:require [kmet.net.json :as json]
             [clojure.string :as str]
             [clojure.test :as t :refer [deftest is]]
-            [kmet.libs.jwt :as jwtlib]
+            [kmet.net.jwt :as jwtlib]
             [kmet.test-utils :as tu]))
 
 ;; ─── Test key fixtures (throwaway RSA-2048 + P-256 keypair, generated

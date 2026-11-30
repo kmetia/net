@@ -1,7 +1,7 @@
-(ns kmet.libs.jwt
+(ns kmet.net.jwt
   "Portable JWT/JWK/PEM helpers: base64url, a minimal DER reader/writer,
    private-key parsing (PEM PKCS#8/PKCS#1, JWK RSA/EC) and RFC 7515/7519
-   JWT signing (RS256/ES256). Used by kmet.libs.oauth (the RFC 7523
+   JWT signing (RS256/ES256). Used by kmet.net.oauth (the RFC 7523
    JWT-bearer grant and JWK key parsing) and exposed to extensions through
    the libs layer.
 
@@ -16,7 +16,7 @@
    constructed ONLY via PKCS8EncodedKeySpec (which resolves): PKCS#1 and
    JWK keys are DER-wrapped into a PKCS#8 PrivateKeyInfo here — pure byte
    assembly, no spec classes needed."
-  (:require [kmet.libs.json :as json]
+  (:require [kmet.net.json :as json]
             [clojure.string :as str]))
 
 ;; ─── Base64url ────────────────────────────────────────────────────────────

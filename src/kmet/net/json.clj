@@ -1,4 +1,4 @@
-(ns kmet.libs.json
+(ns kmet.net.json
   "JSON encode/decode boundary for kmet and its shipped extensions (pi:
    the data.json npm package + the JSON.stringify/parse global). All JSON
    touches funnel through this namespace so the JSON engine is swappable

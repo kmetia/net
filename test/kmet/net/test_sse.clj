@@ -1,6 +1,6 @@
-(ns kmet.libs.test-sse
+(ns kmet.net.test-sse
   (:require [clojure.test :as t]
-            [kmet.libs.sse :as sse]))
+            [kmet.net.sse :as sse]))
 
 ;; ─── Event parsing ─────────────────────────────────────────────────────────
 
