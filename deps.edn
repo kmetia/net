@@ -2,15 +2,15 @@
  ;; The outbound/wire layer. The host checkout is pinned; the :test alias uses
  ;; the sibling checkout while developing.
  :deps {kmet/host {:git/url "https://github.com/kmetia/host.git"
-                    :git/sha "760dd3ad1ed29b6eaec6a9e42cce4fd635d43bf1"}
+                   :git/sha "4a2ac9b1ec8136d5cca26a1c4496e20a5000ccbe"}
         babashka/fs {:mvn/version "0.5.34"}
-        babashka/process {:mvn/version "0.6.25"}
+        babashka/process {:mvn/version "0.6.26"}
         org.babashka/http-client {:mvn/version "0.4.26"}
         ;; The Jolt shims behind babashka.http-client: java.net.http over
         ;; sockets and the crypto classes JWT needs. Inert on bb/JVM.
         io.github.jolt-lang/http-client {:git/url "https://github.com/jolt-lang/http-client.git"
-                                         :git/tag "v0.1.11"
-                                         :git/sha "abd09192607fa5867e6bf5aae0dc50a39f0e790e"}
+                                         :git/tag "v0.1.13"
+                                         :git/sha "4763b4682002e9233822fccff74b8d295e3c3ad8"}
         org.clojure/data.json {:mvn/version "2.5.2"}}
  :aliases
  {:test {:extra-paths ["test"]
