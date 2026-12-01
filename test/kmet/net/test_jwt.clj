@@ -9,7 +9,7 @@
             [clojure.string :as str]
             [clojure.test :as t :refer [deftest is]]
             [kmet.net.jwt :as jwtlib]
-            [kmet.test-utils :as tu]))
+            [kmet.net.test-keys :as tu]))
 
 ;; ─── Test key fixtures (throwaway RSA-2048 + P-256 keypair, generated
 ;;    offline and embedded as literals) ────────────────────────────────────

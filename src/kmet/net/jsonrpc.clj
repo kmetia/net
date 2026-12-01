@@ -28,7 +28,7 @@
 
    Self-contained: no requires outside kmet.host.* and kmet.net.* — JSON via kmet.net.json,
    the monotonic duration clock via kmet.host.concurrent
-   (kmet.test-self-contained)."
+   the self-containment guard."
   (:require [kmet.net.json :as json]
             [kmet.host.concurrent :as concurrent]
             [clojure.java.io :as io]

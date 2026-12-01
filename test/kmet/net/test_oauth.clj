@@ -10,7 +10,7 @@
             [clojure.test :as t :refer [deftest is]]
             [kmet.net.jwt :as jwtlib]
             [kmet.net.oauth :as oauth]
-            [kmet.test-utils :as tu]))
+            [kmet.net.test-keys :as tu]))
 
 ;; ─── Poll state machine (directly on the lib) ─────────────────────────────
 

@@ -9,9 +9,9 @@
             [clojure.test :as t]
             [kmet.host.concurrent :as concurrent]
             [kmet.net.http :as http]
-            [kmet.test-http-server :refer [respond start-server]]))
+            [kmet.net.test-http-server :refer [respond start-server]]))
 
-;; ─── Local test server (kmet.test-http-server) ────────────────────────────
+;; ─── Local test server (kmet.net.test-http-server) ────────────────────────────
 
 ;; ─── Proxy parsing (ported from test_proxy.clj) ────────────────────────────
 

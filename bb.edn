@@ -1,0 +1,15 @@
+{:paths ["src" "test"]
+ :deps {kmet/host {:local/root "../host"}}
+ :tasks
+ {test {:doc "Run the net suite"
+        :task (let [run-tests (requiring-resolve 'clojure.test/run-tests)
+                    nss '[kmet.net.test-http
+                          kmet.net.test-json
+                          kmet.net.test-jsonrpc
+                          kmet.net.test-jwt
+                          kmet.net.test-oauth
+                          kmet.net.test-sse]]
+                (doseq [ns-sym nss] (require ns-sym))
+                (let [{:keys [fail error]} (apply run-tests nss)]
+                  (when (pos? (+ fail error))
+                    (System/exit 1))))}}}
