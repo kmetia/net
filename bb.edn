@@ -8,7 +8,9 @@
                           kmet.net.test-jsonrpc
                           kmet.net.test-jwt
                           kmet.net.test-oauth
-                          kmet.net.test-sse]]
+                          kmet.net.test-self-contained
+                          kmet.net.test-sse
+                          kmet.net.test-time-boundary]]
                 (doseq [ns-sym nss] (require ns-sym))
                 (let [{:keys [fail error]} (apply run-tests nss)]
                   (when (pos? (+ fail error))
