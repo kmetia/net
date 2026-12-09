@@ -2,7 +2,7 @@
  ;; The outbound/wire layer. The host checkout is pinned; the :test alias uses
  ;; the sibling checkout while developing.
  :deps {kmet/host {:git/url "https://github.com/kmetia/host.git"
-                   :git/sha "4a2ac9b1ec8136d5cca26a1c4496e20a5000ccbe"}
+                   :git/sha "60fe289c5a8323ad82bebd0581d713b4e56f0dcb"}
         babashka/fs {:mvn/version "0.5.34"}
         babashka/process {:mvn/version "0.6.26"}
         org.babashka/http-client {:mvn/version "0.4.26"}

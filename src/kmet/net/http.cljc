@@ -678,7 +678,7 @@
         config-file (curl-config-file (:headers opts) p)
         argv (curl-argv url opts p config-file header-file)
         proc-map (proc/process argv {:in (:body opts) :out :stream :err :string})
-        pid (process/process-pid proc-map)
+        pid (proc/pid proc-map)
         _ (when pid (process/track-pid! pid))
         _ (watch-cancel! {:proc proc-map :pid pid} (:signal opts))
         st {:status nil :headers {} :body (:out proc-map)
